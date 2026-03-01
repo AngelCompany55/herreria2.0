@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.glow-fire {
+  text-shadow: 0 0 15px #ff4500, 0 0 30px #ff8c00, 0 0 50px #ff4500;
+}
+.spark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #ffcc00;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: sparkAnim 3s infinite;
+}
+@keyframes sparkAnim {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+.spark:nth-child(1) { --dx: 100px; --dy: -150px; animation-delay: 0s; }
+.spark:nth-child(2) { --dx: -80px; --dy: -120px; animation-delay: 0.5s; }
+.spark:nth-child(3) { --dx: 120px; --dy: -100px; animation-delay: 1s; }
+/* Carrusel general */
+.carousel-slide { opacity: 0; transition: opacity 1s ease-in-out; }
+.carousel-slide.active { opacity: 1; }
+.dots { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+.dot { width: 12px; height: 12px; background: gray; border-radius: 50%; cursor: pointer; }
+.dot.active { background: orange; }

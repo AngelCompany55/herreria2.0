@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Herrería Estructural Ortiz - Galería</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .gallery-carousel { display: flex; transition: transform 0.5s ease; }
+    .gallery-slide { min-width: 100%; } /* 1 en mobile */
+    @media (min-width: 640px) { .gallery-slide { min-width: 50%; } } /* 2 en sm */
+    @media (min-width: 768px) { .gallery-slide { min-width: 33.33%; } } /* 3 en md */
+    @media (min-width: 1024px) { .gallery-slide { min-width: 25%; } } /* 4 en lg */
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-['Roboto'] overflow-x-hidden">
+
+  <!-- Navegación fija – Igual -->
+  <nav class="fixed top-0 w-full bg-black/80 backdrop-blur-md z-50 border-b border-orange-900/30">
+    <div class="container mx-auto px-6 py-4 flex flex-wrap justify-between items-center">
+      <h1 class="text-3xl sm:text-2xl font-black text-orange-500 glow-fire">HERRERÍA ESTRUCTURAL ORTIZ</h1>
+      <ul class="flex space-x-8 text-lg sm:text-base sm:space-x-4 sm:mt-2">
+        <li><a href="index.html" class="hover:text-orange-400 transition">Inicio</a></li>
+        <li><a href="servicios.html" class="hover:text-orange-400 transition">Servicios</a></li>
+        <li><a href="galeria.html" class="hover:text-orange-400 transition">Galería</a></li>
+        <li><a href="contacto.html" class="hover:text-orange-400 transition">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Galería con fondo único y carrusel -->
+  <section class="py-24 bg-cover bg-center relative h-screen flex flex-col justify-center" style="background-image: url('https://i.pinimg.com/originals/32/d5/72/32d5725ac26eb03dffed7b2e47175676.jpg');">
+    <div class="absolute inset-0 bg-gradient-to-b from-gray-900/80 to-black/80"></div>
+    <div class="container mx-auto px-6 relative z-10">
+      <h2 class="text-6xl sm:text-4xl font-black text-center mb-16 glow-fire" data-aos="fade-up">Galería de Obras</h2>
+      <div class="overflow-hidden">
+        <div class="gallery-carousel flex">
+          <div class="gallery-slide px-2"><img src="https://d2sapt5dytmohl.cloudfront.net/images/upload/15751/card/647a28569d6230.23645533.png" alt="Tragaluz" class="w-full h-80 object-cover rounded-2xl shadow-2xl hover:scale-105 transition" data-aos="zoom-in"></div>
+          <div class="gallery-slide px-2"><img src="https://d2sapt5dytmohl.cloudfront.net/images/upload/18655/card/649dc4d3d4e4f9.25279358.jpg" alt="Domo Arqueado" class="w-full h-80 object-cover rounded-2xl shadow-2xl hover:scale-105 transition" data-aos="zoom-in"></div>
+          <div class="gallery-slide px-2"><img src="https://i.pinimg.com/originals/1a/84/95/1a8495e0ac6af14f9f9f1dbbf6f97c6f.jpg" alt="Techo Ornamental" class="w-full h-80 object-cover rounded-2xl shadow-2xl hover:scale-105 transition" data-aos="zoom-in"></div>
+          <div class="gallery-slide px-2"><img src="https://thumbs.dreamstime.com/b/blacksmith-hammering-red-hot-metal-anvil-sparks-flying-first-person-view-s-hands-striking-fly-as-hammer-hits-391308739.jpg" alt="Forja" class="w-full h-80 object-cover rounded-2xl shadow-2xl hover:scale-105 transition" data-aos="zoom-in"></div>
+          <!-- Repite para loop -->
+          <div class="gallery-slide px-2"><img src="https://d2sapt5dytmohl.cloudfront.net/images/upload/15751/card/647a28569d6230.23645533.png" alt="Tragaluz" class="w-full h-80 object-cover rounded-2xl shadow-2xl hover:scale-105 transition" data-aos="zoom-in"></div>
+        </div>
+      </div>
+      <!-- Índices (dots) para carrusel -->
+      <div class="dots mt-8"></div>
+      <p class="text-center mt-12 text-xl sm:text-lg">Más obras en <a href="https://www.facebook.com/share/1JzUjy7SUQ/" target="_blank" class="text-orange-400 hover:underline font-bold">Facebook</a></p>
+    </div>
+  </section>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/5212462951229?text=Hola,%20vi%20tu%20página%20y%20quiero%20cotizar" target="_blank" class="fixed bottom-8 right-8 sm:bottom-4 sm:right-4 bg-green-600 hover:bg-green-700 text-white p-5 sm:p-3 rounded-full shadow-2xl z-50 transition transform hover:scale-110">
+    <span class="text-3xl sm:text-2xl">WhatsApp</span>
+  </a>
+
+  <footer class="bg-black py-10 text-center text-gray-500">
+    <p>© 2026 Herrería Estructural Ortiz - Amaxac de Guerrero, Tlaxcala</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1200, once: true });
+    const carousel = document.querySelector('.gallery-carousel');
+    const slides = document.querySelectorAll('.gallery-slide');
+    const dotsContainer = document.querySelector('.dots');
+    let current = 0;
+    const getVisibleSlides = () => window.innerWidth < 640 ? 1 : window.innerWidth < 768 ? 2 : window.innerWidth < 1024 ? 3 : 4;
+    const totalGroups = Math.ceil(slides.length / getVisibleSlides());
+    Array.from({ length: totalGroups }).forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        current = i;
+        carousel.style.transform = `translateX(-${current * (100 / getVisibleSlides())}%)`;
+        updateDots();
+      });
+      dotsContainer.appendChild(dot);
+    });
+    function updateDots() {
+      document.querySelectorAll('.dot').forEach((dot, i) => dot.classList.toggle('active', i === current));
+    }
+    function nextSlide() {
+      current = (current + 1) % totalGroups;
+      carousel.style.transform = `translateX(-${current * (100 / getVisibleSlides())}%)`;
+      updateDots();
+    }
+    setInterval(nextSlide, 5000);
+  </script>
+</body>
+</html>
